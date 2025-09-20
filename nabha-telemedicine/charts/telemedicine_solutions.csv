@@ -1,0 +1,13 @@
+Solution Type,Specific Solution,Implementation Feasibility (1-10),Cost Effectiveness (1-10),User Adoption Potential (1-10),Scalability (1-10)
+Telemedicine Platform,Video Consultation System,8,7,6,9
+Telemedicine Platform,Store-and-Forward Messaging,9,9,8,9
+Telemedicine Platform,Mobile Health Units,7,5,9,6
+Mobile Health Apps,Offline-First PWA,9,9,9,10
+Mobile Health Apps,Multilingual Interface,8,8,9,9
+Mobile Health Apps,Voice-Based Navigation,7,8,8,8
+AI-Powered Tools,AI Symptom Checker,6,7,7,8
+AI-Powered Tools,Medication Management,8,9,8,9
+AI-Powered Tools,Health Records Management,7,8,7,8
+Digital Infrastructure,Low-Bandwidth Architecture,8,8,7,9
+Digital Infrastructure,Progressive Data Sync,9,9,8,9
+Digital Infrastructure,FHIR Compliance,6,7,5,8

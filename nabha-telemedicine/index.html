@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Telemedicine app for rural Nabha, Punjab - Multilingual healthcare access">
+    <meta name="theme-color" content="#21808D">
+    <title>Nabha Sehat - Rural Telemedicine App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%2321808D'%3E%3C/circle%3E%3Cpath d='M30 50h40M50 30v40' stroke='white' stroke-width='8' stroke-linecap='round'%3E%3C/path%3E%3C/svg%3E">
+</head>
+<body>
+    <!-- Language Selection Screen -->
+    <div id="languageScreen" class="screen active">
+        <div class="container">
+            <div class="language-selection">
+                <div class="app-logo">
+                    <div class="logo-icon">
+                        <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="50" cy="50" r="45" fill="var(--color-primary)"/>
+                            <path d="M30 50h40M50 30v40" stroke="white" stroke-width="8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h1>Nabha Sehat</h1>
+                    <p class="app-subtitle">Rural Healthcare</p>
+                </div>
+                
+                <div class="language-options">
+                    <h2>Select Your Language</h2>
+                    <div class="language-buttons">
+                        <button class="language-btn" data-lang="hindi">
+                            <span class="lang-text">हिंदी</span>
+                            <span class="lang-subtitle">Hindi</span>
+                        </button>
+                        <button class="language-btn" data-lang="punjabi">
+                            <span class="lang-text">ਪੰਜਾਬੀ</span>
+                            <span class="lang-subtitle">Punjabi</span>
+                        </button>
+                        <button class="language-btn" data-lang="english">
+                            <span class="lang-text">English</span>
+                            <span class="lang-subtitle"></span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="offline-indicator">
+                    <span class="status-dot" id="connectionStatus"></span>
+                    <span id="connectionText">Checking connection...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="dashboardScreen" class="screen">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 id="appTitle" data-translate="dashboard">Dashboard</h1>
+                    <div class="user-greeting">
+                        <span id="userGreeting">Welcome, Kulwinder Singh</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <button class="settings-btn" id="settingsBtn" aria-label="Settings">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.94-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                        </svg>
+                    </button>
+                    <div class="offline-indicator">
+                        <span class="status-dot" id="dashboardConnectionStatus"></span>
+                        <span id="dashboardConnectionText" data-translate="offline">Offline</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <div class="container">
+                <!-- Emergency Button -->
+                <div class="emergency-section">
+                    <button class="emergency-btn" id="emergencyBtn">
+                        <span class="emergency-icon">🚨</span>
+                        <span data-translate="emergency">Emergency</span>
+                    </button>
+                </div>
+
+                <!-- Quick Access Cards -->
+                <div class="service-cards">
+                    <!-- Modified Consultation Card - Links to consultancy.html -->
+                    <div class="card service-card" onclick="window.location.href='consultancy.html'" style="cursor: pointer;">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                            </div>
+                            <h3 data-translate="consultation">Video Consultation</h3>
+                            <p class="service-description">Connect with doctors online</p>
+                            <div class="availability-status">
+                                <span class="status-dot status-online"></span>
+                                <span>3 doctors available</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modified Symptom Checker Card - Links to symptoms.html -->
+                    <div class="card service-card" onclick="window.location.href='symptoms.html'" style="cursor: pointer;">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                                </svg>
+                            </div>
+                            <h3 data-translate="symptomchecker">Symptom Checker</h3>
+                            <p class="service-description">Check your symptoms with AI</p>
+                            <div class="feature-badge">
+                                <span>🎤 Voice Support</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card service-card" id="recordsCard">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 2 2h8c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
+                                </svg>
+                            </div>
+                            <h3 data-translate="healthrecords">Health Records</h3>
+                            <p class="service-description">Access your medical history</p>
+                            <div class="sync-status">
+                                <span class="status-dot status-synced"></span>
+                                <span>Synced offline</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card service-card" id="medicineCard">
+                        <div class="card-body">
+                            <div class="service-icon">
+                                <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.76.66C7.93 17.12 9.9 11.12 17 8zm.64-1.85c.85-.24 1.6-.82 2.06-1.58l-1.35-1.35c-.76.46-1.34 1.21-1.58 2.06L17 8l-.64-1.85zm.64-3.79l-.64 1.85 1.72 1.72L22 2.64l-3.72 3.72z"/>
+                                </svg>
+                            </div>
+                            <h3 data-translate="medicinetracker">Medicine Finder</h3>
+                            <p class="service-description">Find medicines at local stores</p>
+                            <div class="update-status">
+                                <span class="status-dot status-updated"></span>
+                                <span>Updated 2 hrs ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Health Status Summary -->
+                <div class="health-summary">
+                    <h3>Health Status Summary</h3>
+                    <div class="health-cards">
+                        <div class="health-stat">
+                            <span class="stat-label">Blood Sugar</span>
+                            <span class="stat-value status--warning">7.2% HbA1c</span>
+                        </div>
+                        <div class="health-stat">
+                            <span class="stat-label">Blood Pressure</span>
+                            <span class="stat-value status--success">Normal</span>
+                        </div>
+                        <div class="health-stat">
+                            <span class="stat-label">Next Checkup</span>
+                            <span class="stat-value">Sep 20, 2024</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Health Records Screen (Keep existing functionality for other cards) -->
+    <div id="recordsScreen" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" data-screen="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z"/>
+                </svg>
+            </button>
+            <h1 data-translate="healthrecords">Health Records</h1>
+        </header>
+        
+        <div class="container">
+            <div class="records-tabs">
+                <button class="tab-btn active" data-tab="profile">Profile</button>
+                <button class="tab-btn" data-tab="history">History</button>
+                <button class="tab-btn" data-tab="family">Family</button>
+            </div>
+            
+            <div class="tab-content">
+                <div class="tab-panel active" id="profileTab">
+                    <div class="patient-profile">
+                        <div class="profile-header">
+                            <div class="profile-avatar">KS</div>
+                            <div class="profile-info">
+                                <h3>Kulwinder Singh</h3>
+                                <p>Male, 45 years • B+ Blood Group</p>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-details">
+                            <div class="detail-item">
+                                <span class="detail-label">Chronic Conditions</span>
+                                <span class="detail-value">Diabetes, Hypertension</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Allergies</span>
+                                <span class="detail-value">Penicillin</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-label">Emergency Contact</span>
+                                <span class="detail-value">+91-98XXX-XXXXX</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-panel" id="historyTab">
+                    <div class="medical-history" id="medicalHistory">
+                        <!-- Medical history will be populated by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="tab-panel" id="familyTab">
+                    <div class="family-members">
+                        <h3>Family Members</h3>
+                        <div class="member-card">
+                            <div class="member-info">
+                                <h4>Simran Kaur (Wife)</h4>
+                                <p>Female, 42 years • O+ Blood Group</p>
+                            </div>
+                            <button class="btn btn--outline btn--sm">View Records</button>
+                        </div>
+                        <div class="member-card">
+                            <div class="member-info">
+                                <h4>Arjun Singh (Son)</h4>
+                                <p>Male, 18 years • B+ Blood Group</p>
+                            </div>
+                            <button class="btn btn--outline btn--sm">View Records</button>
+                        </div>
+                        <button class="btn btn--primary" id="addFamilyMember">+ Add Family Member</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Medicine Tracker Screen -->
+    <div id="medicineScreen" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" data-screen="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z"/>
+                </svg>
+            </button>
+            <h1 data-translate="medicinetracker">Medicine Finder</h1>
+        </header>
+        
+        <div class="container">
+            <div class="medicine-search">
+                <div class="search-bar">
+                    <input type="text" class="form-control" id="medicineSearch" placeholder="Search for medicines...">
+                    <button class="search-btn">🔍</button>
+                </div>
+            </div>
+            
+            <div class="pharmacy-list">
+                <h3>Nearby Pharmacies</h3>
+                <div id="pharmaciesList" class="pharmacies-grid">
+                    <!-- Pharmacies will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <div class="medicine-results" id="medicineResults" style="display: none;">
+                <!-- Search results will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Emergency Screen -->
+    <div id="emergencyScreen" class="screen">
+        <header class="screen-header emergency-header">
+            <button class="back-btn" data-screen="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z"/>
+                </svg>
+            </button>
+            <h1 data-translate="emergency">Emergency Services</h1>
+        </header>
+        
+        <div class="container">
+            <div class="emergency-contacts">
+                <div class="emergency-card urgent">
+                    <h3>🚨 Call Ambulance</h3>
+                    <p>Emergency medical transportation</p>
+                    <button class="btn btn--primary emergency-call-btn" data-number="108">Call 108</button>
+                </div>
+                
+                <div class="emergency-card">
+                    <h3>🏥 Nabha Civil Hospital</h3>
+                    <p>Main emergency room</p>
+                    <button class="btn btn--outline emergency-call-btn" data-number="+91-1765-224-XX1">Call Hospital</button>
+                </div>
+                
+                <div class="emergency-card">
+                    <h3>👨‍⚕️ Emergency Doctor</h3>
+                    <p>Direct consultation</p>
+                    <button class="btn btn--outline emergency-call-btn" data-number="+91-98XXX-XXXXX">Call Doctor</button>
+                </div>
+            </div>
+            
+            <div class="emergency-symptoms">
+                <h3>Quick Symptom Report</h3>
+                <textarea class="form-control" placeholder="Describe the emergency situation..." rows="3"></textarea>
+                <button class="btn btn--primary btn--full-width">Send Emergency Report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="settingsScreen" class="screen">
+        <header class="screen-header">
+            <button class="back-btn" data-screen="dashboard">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.42-1.41L7.83 13H20v-2z"/>
+                </svg>
+            </button>
+            <h1>Settings</h1>
+        </header>
+        
+        <div class="container">
+            <div class="settings-sections">
+                <div class="settings-section">
+                    <h3>Language Preferences</h3>
+                    <div class="form-group">
+                        <label class="form-label">App Language</label>
+                        <select class="form-control" id="languageSelect">
+                            <option value="hindi">हिंदी Hindi</option>
+                            <option value="punjabi">ਪੰਜਾਬੀ Punjabi</option>
+                            <option value="english">English</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Voice Interface Language</label>
+                        <select class="form-control" id="voiceLanguage">
+                            <option value="hi-IN">हिंदी</option>
+                            <option value="pa-IN">ਪੰਜਾਬੀ</option>
+                            <option value="en-IN">English (India)</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Data & Privacy</h3>
+                    <div class="toggle-option">
+                        <label>
+                            <input type="checkbox" id="offlineSync" checked>
+                            Enable offline sync
+                        </label>
+                    </div>
+                    <div class="toggle-option">
+                        <label>
+                            <input type="checkbox" id="voiceRecording" checked>
+                            Allow voice recording
+                        </label>
+                    </div>
+                    <button class="btn btn--outline" id="clearOfflineData">Clear Offline Data</button>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Help & Support</h3>
+                    <button class="btn btn--outline">View Tutorial</button>
+                    <button class="btn btn--outline">Contact Support</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+        <p id="loadingText">Loading...</p>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
